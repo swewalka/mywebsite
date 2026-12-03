@@ -6,18 +6,6 @@ import { LaunchRocket } from "./LaunchRocket";
 export function HeroArtwork() {
   return (
     <div className="hero-artwork" aria-hidden="true">
-      <Image
-        className="hero-cloud"
-        src={withBasePath(heroAssets.cloud)}
-        width="820"
-        height="820"
-        alt=""
-        decoding="async"
-      />
-      <span className="artwork-axis artwork-axis-horizontal" />
-      <span className="artwork-axis artwork-axis-vertical" />
-      <span className="artwork-orbit artwork-orbit-outer" />
-      <span className="artwork-orbit artwork-orbit-inner" />
       <div className="hero-planet-wrap">
         <Image
           className="hero-planet"
@@ -40,8 +28,6 @@ export function HeroArtwork() {
         />
       </div>
       <LaunchRocket />
-      <span className="artwork-marker artwork-marker-one" />
-      <span className="artwork-marker artwork-marker-two" />
     </div>
   );
 }

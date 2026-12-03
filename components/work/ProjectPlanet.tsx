@@ -38,7 +38,6 @@ export function ProjectPlanet({
       transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
       aria-hidden="true"
     >
-      <span className="project-planet-halo" />
       <motion.img
         className="project-planet"
         src={withBasePath(project.planet)}

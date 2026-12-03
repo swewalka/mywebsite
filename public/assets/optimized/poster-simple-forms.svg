@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <rect width="720" height="960" fill="#f1ead7"/>
+  <g fill="#242521" font-family="Helvetica, Arial, sans-serif">
+    <text x="46" y="61" font-size="14" letter-spacing="3">A STUDY IN SIMPLE THINGS</text>
+    <text x="39" y="221" font-size="148" font-weight="500" letter-spacing="-10">FORM.</text>
+  </g>
+  <path d="M46 276h628M46 552h628M46 828h628M360 276v552" fill="none" stroke="#c6c0ad"/>
+  <circle cx="203" cy="414" r="107" fill="#242521"/>
+  <path d="M410 521V307a214 214 0 0 1 214 214Z" fill="#b65c41"/>
+  <path d="M96 797V583h214Z" fill="#b65c41"/>
+  <g fill="none" stroke="#242521" stroke-width="3">
+    <circle cx="517" cy="690" r="107"/>
+    <circle cx="517" cy="690" r="84"/>
+    <circle cx="517" cy="690" r="61"/>
+    <circle cx="517" cy="690" r="38"/>
+    <circle cx="517" cy="690" r="15"/>
+  </g>
+  <g fill="#242521" font-family="Helvetica, Arial, sans-serif" font-size="13" letter-spacing="2">
+    <text x="46" y="915">LESS, BUT ENOUGH.</text>
+    <text x="674" y="915" text-anchor="end">STUDY 02</text>
+  </g>
+</svg>

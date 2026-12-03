@@ -1,9 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import localFont from "next/font/local";
 import { portfolio } from "@/config/portfolio";
 import { withBasePath } from "@/config/paths";
 import { siteUrl } from "@/config/site";
 import "./globals.css";
+
+const sans = localFont({
+  src: "./fonts/dm-sans-latin-variable.woff2",
+  variable: "--font-sans",
+  weight: "100 1000",
+  display: "swap",
+});
+
+const serif = localFont({
+  src: "./fonts/instrument-serif-latin-italic.woff2",
+  variable: "--font-serif",
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   title: portfolio.metadata.title,
@@ -46,13 +63,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#060a12",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>{children}</body>
     </html>
   );

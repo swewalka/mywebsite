@@ -6,7 +6,6 @@ export function Hero() {
   return (
     <section id="top" className="hero site-container" aria-labelledby="hero-heading">
       <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow">{portfolio.hero.eyebrow}</p>
         <h1 id="hero-heading">
           {portfolio.hero.title.map((line) => (
             <span key={line}>{line}</span>
@@ -24,11 +23,6 @@ export function Hero() {
         </div>
       </div>
       <HeroArtwork />
-      <div className="hero-index" aria-hidden="true">
-        <span>48.2082° N · 16.3738° E</span>
-        <span className="hero-index-line" />
-        <span>Vienna / AT</span>
-      </div>
     </section>
   );
 }

@@ -10,6 +10,17 @@ export type Project = {
   status?: string;
 };
 
+export type Poster = {
+  id: string;
+  title: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  medium: string;
+  placeholder?: boolean;
+};
+
 export const portfolio = {
   name: "Simon Wewalka",
   monogram: "SW",
@@ -23,13 +34,13 @@ export const portfolio = {
   navigation: [
     { label: "About", href: "#about" },
     { label: "Work", href: "#work" },
+    { label: "Arts / Posters", href: "#arts" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    eyebrow: "Student · Engineer · Maker",
-    title: ["Building things", "with space", "in mind."],
+    title: ["Simon", "Wewalka."],
     description:
-      "I’m Simon, a mechanical engineering student interested in space, machines, and making useful things.",
+      "I study mechanical engineering at TU Wien. Outside university, I work on rockets, motorcycles, software, and whatever else catches my interest.",
     primaryCta: { label: "View selected work", href: "#work" },
     secondaryCta: { label: "Contact", href: "#contact" },
   },
@@ -38,10 +49,9 @@ export const portfolio = {
       id: "eduplanner",
       title: "EduPlanner",
       description:
-        "EduPlanner is the biggest project I have worked on so far. Over two years, I helped develop the platform to support students and teachers in schools with open learning systems. It is still used at TGM, one of Vienna’s largest schools, but the project is now being wound down because the market proved too small. Along the way, I learned a great deal about building a real product, working with users, and entrepreneurship.",
+        "EduPlanner is the biggest project I have worked on so far. Over two years, I helped develop the platform to support students and teachers in schools with open learning systems, and we raised €30,000. It is still used at TGM, one of Vienna’s largest schools, but the project is now being wound down because the market proved too small. Along the way, I learned a great deal about building a real product, working with users, and entrepreneurship.",
       planet: "/assets/optimized/planet-3.webp",
       planetSize: "large",
-      projectUrl: "https://eduplanner.pallasys.at/",
     },
     {
       id: "first-model-rocket",
@@ -53,25 +63,57 @@ export const portfolio = {
       githubUrl: "https://github.com/swewalka/FIRST-Space-Team-project",
     },
     {
-      id: "portable-wind-station",
-      title: "Portable Wind Station",
+      id: "suzuki-bandit-cafe-racer",
+      title: "Custom Motorcycle Build",
       status: "In development",
       description:
-        "A personal project born from my love of kitesurfing. I’m developing a partly 3D printable, self-sufficient wind station for live wind measurements that can be placed at the beach or mounted on a car.",
+        "I’m rebuilding a 1997 Suzuki Bandit 600 into a café racer, with new electronics, lighting, and adjustments to the frame. It’s a hands-on project that brings together mechanical work, electrical systems, and the challenge of giving an old motorcycle a new character.",
       planet: "/assets/optimized/planet-6.webp",
       planetSize: "wide",
     },
   ] satisfies Project[],
+  arts: {
+    eyebrow: "Arts / Posters",
+    title: "Ideas, in another medium.",
+    description: "Art and posters coming soon. For now, a preview of the gallery with placeholder prints.",
+    posters: [
+      {
+        id: "in-motion",
+        title: "In motion",
+        src: "/assets/optimized/poster-in-motion.svg",
+        width: 720,
+        height: 960,
+        alt: "Placeholder poster with bold black typography and concentric circles on a vermilion background.",
+        medium: "Typography / Form",
+        placeholder: true,
+      },
+      {
+        id: "simple-forms",
+        title: "Simple forms",
+        src: "/assets/optimized/poster-simple-forms.svg",
+        width: 720,
+        height: 960,
+        alt: "Placeholder poster arranging black and terracotta geometric shapes on warm ivory paper.",
+        medium: "Shape / Composition",
+        placeholder: true,
+      },
+      {
+        id: "blue-hour",
+        title: "Blue hour",
+        src: "/assets/optimized/poster-blue-hour.svg",
+        width: 720,
+        height: 960,
+        alt: "Placeholder poster with cream italic lettering, a pale sun, and fine flowing lines on cobalt blue.",
+        medium: "Colour / Rhythm",
+        placeholder: true,
+      },
+    ] satisfies Poster[],
+  },
   about: {
     eyebrow: "About",
+    title: "About me.",
     body:
       "I study mechanical engineering at TU Wien and am part of the TU Wien Space Team. Most of what interests me involves designing, testing, and improving real things, whether it’s a university project, a prototype, or something I’m making simply because I want to see if it works.",
-    focus: [
-      "Mechanical engineering",
-      "Designing and prototyping",
-      "Space-related projects",
-      "FPV and making",
-    ],
   },
   contact: {
     eyebrow: "Contact",

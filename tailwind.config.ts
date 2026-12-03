@@ -8,20 +8,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#060a12",
-        surface: "#0b111c",
-        elevated: "#101722",
-        paper: "#eee8dc",
-        muted: "#9aa4b2",
-        copper: "#c76b42",
-        "copper-light": "#dc8a60",
-        slateblue: "#71849c",
+        ink: "var(--ink)",
+        surface: "var(--surface)",
+        elevated: "var(--elevated)",
+        paper: "var(--paper)",
+        muted: "var(--muted)",
+        copper: "var(--copper)",
+        "copper-light": "var(--copper-light)",
+        slateblue: "var(--dusty-blue)",
       },
       maxWidth: {
         content: "1280px",
       },
       fontFamily: {
-        sans: ["Aptos", "Inter", "Helvetica Neue", "Arial", "sans-serif"],
+        sans: ["var(--font-sans)", "Helvetica Neue", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         mono: ["IBM Plex Mono", "SFMono-Regular", "Consolas", "monospace"],
       },
     },

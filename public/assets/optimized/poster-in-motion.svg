@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="960" viewBox="0 0 720 960">
+  <rect width="720" height="960" fill="#e65b3f"/>
+  <g fill="#242521" font-family="Helvetica, Arial, sans-serif">
+    <text x="46" y="61" font-size="14" letter-spacing="3">EXPERIMENTS IN MOVEMENT</text>
+    <text x="43" y="213" font-size="164" font-weight="700" letter-spacing="-10">IN</text>
+    <text x="41" y="338" font-size="119" font-weight="700" letter-spacing="-7">MOTION.</text>
+  </g>
+  <g fill="none" stroke="#242521" stroke-width="14">
+    <circle cx="360" cy="621" r="224"/>
+    <circle cx="360" cy="621" r="183"/>
+    <circle cx="360" cy="621" r="142"/>
+    <circle cx="360" cy="621" r="101"/>
+    <circle cx="360" cy="621" r="60"/>
+  </g>
+  <circle cx="360" cy="621" r="20" fill="#f6edd8"/>
+  <path d="m360 397 0 448" stroke="#e65b3f" stroke-width="16"/>
+  <circle cx="360" cy="397" r="19" fill="#f6edd8"/>
+  <g fill="#242521" font-family="Helvetica, Arial, sans-serif" font-size="13" letter-spacing="2">
+    <text x="46" y="915">TYPE / ORBIT</text>
+    <text x="674" y="915" text-anchor="end">STUDY 01</text>
+  </g>
+</svg>

@@ -11,7 +11,7 @@ export function About() {
       <Reveal className="split-section">
         <div className="section-heading about-heading">
           <p className="eyebrow">{portfolio.about.eyebrow}</p>
-          <h2 id="about-heading">Curious across disciplines.</h2>
+          <h2 id="about-heading">{portfolio.about.title}</h2>
         </div>
         <figure className="about-portrait">
           <Image
@@ -19,19 +19,11 @@ export function About() {
             alt={`Portrait of ${portfolio.name}`}
             width={1000}
             height={1500}
-            sizes="(max-width: 767px) and (orientation: portrait) min(58vw, 230px), (max-width: 767px) min(72vw, 320px), 36vw"
+            sizes="(max-width: 767px) and (orientation: portrait) min(68vw, 30svh, 300px), (max-width: 767px) min(72vw, 320px), 36vw"
           />
         </figure>
         <div className="about-content">
           <p>{portfolio.about.body}</p>
-          <div className="focus-list">
-            <span className="meta-label">Current focus</span>
-            <ul>
-              {portfolio.about.focus.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
         </div>
       </Reveal>
     </section>

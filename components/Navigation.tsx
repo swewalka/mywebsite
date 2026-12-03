@@ -36,8 +36,9 @@ export function Navigation() {
   return (
     <header className={`site-nav ${hasScrolled || isOpen ? "site-nav--scrolled" : ""}`}>
       <div className="site-container nav-inner">
-        <a className="monogram" href="#top" aria-label={`${portfolio.name}, back to top`}>
-          {portfolio.monogram}
+        <a className="nav-brand" href="#top" aria-label={`${portfolio.name}, back to top`}>
+          <span className="monogram">{portfolio.monogram}</span>
+          <span className="nav-name">{portfolio.name}</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">

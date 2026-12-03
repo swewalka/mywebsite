@@ -6,6 +6,7 @@ const basePath =
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  allowedDevOrigins: ["192.168.178.26"],
   output: "export",
   trailingSlash: true,
   // Prevent an unrelated parent-directory lockfile from changing the project root.

@@ -27,7 +27,7 @@ export const trafficAssets: readonly SpaceAsset[] = [
     weight: 3,
     scale: [0.14, 0.22],
     duration: [38, 58],
-    brightness: [0.54, 0.7],
+    brightness: [0.92, 1.04],
     baseWidth: 520,
     beacon: { x: 86.7, y: 17.2, delay: -1.4 },
   },
@@ -39,7 +39,7 @@ export const trafficAssets: readonly SpaceAsset[] = [
     weight: 3,
     scale: [0.14, 0.22],
     duration: [38, 58],
-    brightness: [0.54, 0.7],
+    brightness: [0.92, 1.04],
     baseWidth: 520,
     beacon: { x: 74.7, y: 12.1, delay: -3.8 },
   },
@@ -48,7 +48,6 @@ export const trafficAssets: readonly SpaceAsset[] = [
 export const heroAssets = {
   planet: "/assets/optimized/planet-1.webp",
   orbitPlanet: "/assets/optimized/planet-2.webp",
-  cloud: "/assets/optimized/nebula-1.webp",
   launchRocket: "/assets/optimized/launch-rocket.webp",
   propulsion: [
     "/assets/optimized/propulsion-1.webp",
