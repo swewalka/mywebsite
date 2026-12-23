@@ -332,7 +332,7 @@ button {
 .hero h1 {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(4rem, 6.6vw, 7rem);
+  font-size: clamp(4rem, 7.6vw, 7.75rem);
   font-weight: 450;
   letter-spacing: -0.062em;
   line-height: 1;
@@ -417,9 +417,9 @@ button {
   position: absolute;
   z-index: 2;
   top: var(--nav-height);
-  right: calc((100vw - min(100vw - 96px, 1280px)) * -0.5);
+  right: -48px;
   bottom: 2.5rem;
-  left: 43%;
+  left: 39%;
   overflow: hidden;
   pointer-events: none;
   mask-image: linear-gradient(90deg, transparent 0, black 17%, black 100%);
@@ -429,8 +429,8 @@ button {
   position: absolute;
   z-index: 3;
   top: 48%;
-  left: 67%;
-  width: clamp(360px, 38vw, 590px);
+  left: 58%;
+  width: min(72%, 590px);
   transform: translate(-50%, -50%);
 }
 
@@ -444,8 +444,8 @@ button {
 .hero-orbit-planet-wrap {
   position: absolute;
   z-index: 4;
-  top: 21%;
-  left: 28%;
+  top: max(23%, calc(48% - 225px));
+  left: 20%;
   width: clamp(72px, 7.5vw, 116px);
   transform: translate(-50%, -50%);
 }
@@ -1547,19 +1547,29 @@ html:has(.project-detail) {
   }
 }
 
+@media (min-width: 768px) {
+  .hero-copy {
+    width: 45%;
+  }
+
+  .hero-description {
+    margin-top: 1.75rem;
+    text-wrap: pretty;
+  }
+}
+
 @media (max-width: 1100px) {
   .hero h1 {
     font-size: clamp(3.7rem, 7.1vw, 5.35rem);
   }
 
   .hero-artwork {
-    right: -48px;
     left: 41%;
     opacity: 0.92;
   }
 
   .hero-planet-wrap {
-    left: 72%;
+    left: 63%;
   }
 
   .project-entry {
