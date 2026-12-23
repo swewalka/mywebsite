@@ -38,7 +38,6 @@ export function Navigation() {
       <div className="site-container nav-inner">
         <a className="nav-brand" href="#top" aria-label={`${portfolio.name}, back to top`}>
           <span className="monogram">{portfolio.monogram}</span>
-          <span className="nav-name">{portfolio.name}</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">

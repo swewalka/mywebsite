@@ -157,12 +157,6 @@ button {
   gap: 0.85rem;
 }
 
-.nav-name {
-  font-size: 0.86rem;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-
 .monogram {
   display: grid;
   width: 34px;
@@ -807,11 +801,6 @@ html:has(.project-detail) {
   border-bottom: 1px solid var(--line-soft);
 }
 
-.project-detail-name {
-  font-size: 0.86rem;
-  font-weight: 500;
-}
-
 .project-detail-back,
 .project-detail-external {
   display: inline-flex;
@@ -1018,10 +1007,6 @@ html:has(.project-detail) {
 
   .project-detail-header h1 {
     font-size: clamp(2.5rem, 10vw, 4.5rem);
-  }
-
-  .project-detail-name {
-    display: none;
   }
 
   .project-story-media--pair {
@@ -1602,7 +1587,6 @@ html:has(.project-detail) {
     margin-inline: 24px;
   }
 
-  .nav-name,
   .desktop-nav {
     display: none;
   }

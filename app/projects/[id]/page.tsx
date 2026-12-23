@@ -59,7 +59,6 @@ export default async function ProjectPage({ params }: Props) {
       <header className="project-detail-nav site-container">
         <Link className="nav-brand" href="/" aria-label={`${portfolio.name}, home`}>
           <span className="monogram">{portfolio.monogram}</span>
-          <span className="project-detail-name">{portfolio.name}</span>
         </Link>
         <Link className="project-detail-back" href="/#work">
           <span aria-hidden="true">←</span> Selected work
