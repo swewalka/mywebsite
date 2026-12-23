@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import Link from "next/link";
 import {
   motion,
   useReducedMotion,
@@ -17,38 +18,6 @@ type ProjectEntryProps = {
   carouselRef: RefObject<HTMLDivElement | null>;
 };
 
-type ProjectLink = {
-  href: string;
-  label: string;
-  accessibleLabel: string;
-};
-
-function getProjectLinks(project: Project): ProjectLink[] {
-  return [
-    project.projectUrl
-      ? {
-          href: project.projectUrl,
-          label: "Visit project",
-          accessibleLabel: `View ${project.title}`,
-        }
-      : null,
-    project.githubUrl
-      ? {
-          href: project.githubUrl,
-          label: "View on GitHub",
-          accessibleLabel: `View ${project.title} on GitHub`,
-        }
-      : null,
-    project.caseStudyUrl
-      ? {
-          href: project.caseStudyUrl,
-          label: "Case study",
-          accessibleLabel: `Read the ${project.title} case study`,
-        }
-      : null,
-  ].filter((link): link is ProjectLink => link !== null);
-}
-
 export function ProjectEntry({
   project,
   index,
@@ -59,7 +28,7 @@ export function ProjectEntry({
   const entryRef = useRef<HTMLElement>(null);
   const [isMobileCarousel, setIsMobileCarousel] = useState(false);
   const orientation = index % 2 === 0 ? "planet-left" : "planet-right";
-  const links = getProjectLinks(project);
+  const detailHref = `/projects/${project.id}/`;
   const { scrollXProgress } = useScroll({
     container: carouselRef,
     target: entryRef,
@@ -92,7 +61,11 @@ export function ProjectEntry({
       className={`project-entry project-entry--${orientation}`}
       aria-label={`Project ${index + 1} of ${total}: ${project.title}`}
     >
-      <div className="project-visual">
+      <Link
+        href={detailHref}
+        className="project-visual"
+        aria-label={`Explore ${project.title}`}
+      >
         <motion.div
           className="project-planet-carousel-motion"
           style={
@@ -111,7 +84,7 @@ export function ProjectEntry({
             isMobileCarousel={isMobileCarousel}
           />
         </motion.div>
-      </div>
+      </Link>
 
       <div className="project-copy">
         <motion.div
@@ -128,36 +101,27 @@ export function ProjectEntry({
           <p className="project-index">
             {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </p>
-          <h3>{project.title}</h3>
+          <h3>
+            <Link href={detailHref}>{project.title}</Link>
+          </h3>
           {project.status ? <p className="project-status">{project.status}</p> : null}
           <p className="project-description">{project.description}</p>
         </motion.div>
-        {links.length > 0 ? (
-          <motion.div
-            className="project-links"
-            initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.35 }}
-            transition={{
-              duration: 0.5,
-              delay: reduceMotion ? 0 : 0.14,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            {links.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${link.accessibleLabel} (opens in a new tab)`}
-              >
-                {link.label}
-                <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </motion.div>
-        ) : null}
+        <motion.div
+          className="project-links"
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.35 }}
+          transition={{
+            duration: 0.5,
+            delay: reduceMotion ? 0 : 0.14,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          <Link href={detailHref} aria-label={`Explore ${project.title}`}>
+            Explore project <span aria-hidden="true">→</span>
+          </Link>
+        </motion.div>
       </div>
     </article>
   );

@@ -1,3 +1,26 @@
+export type ProjectImage = {
+  type: "image";
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+};
+
+export type ProjectVideo = {
+  type: "video";
+  src: string;
+  width: number;
+  height: number;
+  caption: string;
+};
+
+export type ProjectSection = {
+  heading: string;
+  paragraphs: string[];
+  media?: (ProjectImage | ProjectVideo)[];
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -8,7 +31,27 @@ export type Project = {
   githubUrl?: string;
   caseStudyUrl?: string;
   status?: string;
+  sections: ProjectSection[];
+  gallery?: ProjectImage[];
 };
+
+function projectImage(
+  projectId: string,
+  filename: string,
+  width: number,
+  height: number,
+  alt: string,
+  caption?: string,
+): ProjectImage {
+  return {
+    type: "image",
+    src: `/assets/optimized/projects/${projectId}/${filename}.webp`,
+    width,
+    height,
+    alt,
+    caption,
+  };
+}
 
 export type Poster = {
   id: string;
@@ -46,12 +89,57 @@ export const portfolio = {
   },
   projects: [
     {
-      id: "eduplanner",
-      title: "EduPlanner",
+      id: "suzuki-bandit-cafe-racer",
+      title: "Custom Motorcycle Build",
+      status: "In development",
       description:
-        "EduPlanner is the biggest project I have worked on so far. Over two years, I helped develop the platform to support students and teachers in schools with open learning systems, and we raised €30,000. It is still used at TGM, one of Vienna’s largest schools, but the project is now being wound down because the market proved too small. Along the way, I learned a great deal about building a real product, working with users, and entrepreneurship.",
-      planet: "/assets/optimized/planet-3.webp",
-      planetSize: "large",
+        "I’m rebuilding a 1997 Suzuki Bandit 600 into a café racer, with new electronics, lighting, and adjustments to the frame. It’s a hands-on project that brings together mechanical work, electrical systems, and the challenge of giving an old motorcycle a new character.",
+      planet: "/assets/optimized/planet-6.webp",
+      planetSize: "wide",
+      sections: [
+        {
+          heading: "The starting point",
+          paragraphs: [
+            "The base for this project is a 1997 Suzuki Bandit 600. My goal is to rebuild it into a café racer, taking inspiration from the proportions and character of the motorcycle shown alongside the original Bandit.",
+            "The transformation involves changes to the frame, lighting and electronics. It's a way to bring my interests in mechanical engineering and electrical systems together in a very hands-on project.",
+          ],
+          media: [
+            projectImage("suzuki-bandit-cafe-racer", "original-bike", 1080, 720, "The original Suzuki Bandit 600 before the rebuild", "The original bike"),
+            projectImage("suzuki-bandit-cafe-racer", "inspiration", 750, 500, "Reference motorcycle used as inspiration for the café racer build", "Design inspiration"),
+          ],
+        },
+        {
+          heading: "From container to garage",
+          paragraphs: [
+            "I started the build in a shipping container, which I turned into a cozy little workshop of my own. With winter setting in, the container became too cold to work in comfortably, so I recently moved the project into my garage.",
+          ],
+          media: [
+            projectImage("suzuki-bandit-cafe-racer", "container-workshop", 964, 1280, "The motorcycle in the warmly lit container workshop", "My container workshop"),
+            projectImage("suzuki-bandit-cafe-racer", "garage-workshop", 960, 1280, "The motorcycle on a mat inside the garage", "The new setup in my garage"),
+          ],
+        },
+        {
+          heading: "The first engine start",
+          paragraphs: [
+            "One of the biggest milestones so far was getting the engine to start for the first time after completely rewiring the motorcycle. Hearing it run again was an important moment in the rebuild.",
+          ],
+          media: [
+            {
+              type: "video",
+              src: "/assets/optimized/projects/suzuki-bandit-cafe-racer/first-engine-start.mp4",
+              width: 544,
+              height: 960,
+              caption: "First engine start after the complete rewiring",
+            },
+          ],
+        },
+      ],
+      gallery: [
+        projectImage("suzuki-bandit-cafe-racer", "process-2", 964, 1280, "Exposed wiring inside the motorcycle's headlight housing"),
+        projectImage("suzuki-bandit-cafe-racer", "process-3", 964, 1280, "Partially stripped motorcycle in the container"),
+        projectImage("suzuki-bandit-cafe-racer", "process-4", 960, 1280, "Front view of the motorcycle in the garage"),
+        projectImage("suzuki-bandit-cafe-racer", "process-6", 1280, 960, "The container workshop viewed from outside"),
+      ],
     },
     {
       id: "first-model-rocket",
@@ -61,15 +149,93 @@ export const portfolio = {
       planet: "/assets/optimized/planet-4.webp",
       planetSize: "medium",
       githubUrl: "https://github.com/swewalka/FIRST-Space-Team-project",
+      sections: [
+        {
+          heading: "The team",
+          paragraphs: [
+            "FIRST is the introductory rocket-building project at the TU Wien Space Team. As team captain, I worked with three other students to build our model rocket and prepare it for launch.",
+          ],
+          media: [
+            projectImage("first-model-rocket", "team-photo", 1280, 964, "The four members of our FIRST model rocket team", "Our FIRST team"),
+          ],
+        },
+        {
+          heading: "From build to launch rail",
+          paragraphs: [
+            "Seeing the finished rocket on the launch rail marked the culmination of our work on the ground.",
+          ],
+          media: [
+            projectImage("first-model-rocket", "final-rocket", 960, 1280, "The completed model rocket", "The finished rocket"),
+            projectImage("first-model-rocket", "launch-rail", 964, 1280, "The model rocket positioned on the launch rail", "Ready for launch"),
+          ],
+        },
+        {
+          heading: "The flight",
+          paragraphs: [
+            "Launch day was the opportunity to see our work in flight. These two moments from the launch footage show the journey from liftoff to the landing phase.",
+          ],
+          media: [
+            projectImage("first-model-rocket", "liftoff", 270, 480, "Model rocket rising above the launch rail, leaving a smoke trail", "Liftoff"),
+            projectImage("first-model-rocket", "landing", 270, 480, "Model rocket descending beneath its orange parachute", "Parachute descent"),
+          ],
+        },
+        {
+          heading: "Recovery",
+          paragraphs: [
+            "After the parachute descent, we recovered our rocket. Completing FIRST together was our first experience of building and launching a model rocket as a team.",
+          ],
+          media: [
+            projectImage("first-model-rocket", "recovered-rocket", 1280, 964, "The model rocket after recovery", "Recovered rocket"),
+          ],
+        },
+      ],
+      gallery: [
+        projectImage("first-model-rocket", "process-2", 964, 1280, "Model rocket build process, photograph 1"),
+        projectImage("first-model-rocket", "process-4", 964, 1280, "Model rocket build process, photograph 2"),
+        projectImage("first-model-rocket", "process-5", 720, 1280, "Model rocket build process, photograph 3"),
+        projectImage("first-model-rocket", "process-6", 720, 1280, "Model rocket build process, photograph 4"),
+      ],
     },
     {
-      id: "suzuki-bandit-cafe-racer",
-      title: "Custom Motorcycle Build",
-      status: "In development",
+      id: "eduplanner",
+      title: "EduPlanner",
       description:
-        "I’m rebuilding a 1997 Suzuki Bandit 600 into a café racer, with new electronics, lighting, and adjustments to the frame. It’s a hands-on project that brings together mechanical work, electrical systems, and the challenge of giving an old motorcycle a new character.",
-      planet: "/assets/optimized/planet-6.webp",
-      planetSize: "wide",
+        "EduPlanner began as a student-led initiative to support self-organized learning at the TGM in Vienna. As part of the four-person founding team, I helped launch a prototype that reached approximately 500 users and secure €25,000 in public funding. In 2026, we decided to discontinue the project.",
+      planet: "/assets/optimized/planet-3.webp",
+      planetSize: "large",
+      sections: [
+        {
+          heading: "How it started",
+          paragraphs: [
+            "EduPlanner, formerly known as LB Planner, started as a student-led initiative at the TGM in Vienna. Having experienced the challenges of self-organized learning firsthand, we set out to develop a digital solution that would give students more control over their education while reducing the administrative workload for teachers.",
+          ],
+        },
+        {
+          heading: "From planning tool to platform",
+          paragraphs: [
+            "What began as a simple planning tool evolved into a comprehensive platform for open learning environments, combining individual learning schedules, task management, learning space reservations and integrations with existing educational infrastructure such as Moodle. In autumn 2025, we launched a functional prototype at the TGM, reaching approximately 500 users.",
+          ],
+        },
+        {
+          heading: "My role and business development",
+          paragraphs: [
+            "As part of the four-person founding team, I was primarily responsible for project management, product strategy, business development and communication with educational institutions. Beyond software development, we explored the commercial potential of the product, developed a business model and successfully secured €25,000 in public funding to support the project's further development.",
+          ],
+        },
+        {
+          heading: "The decision to move on",
+          paragraphs: [
+            "In 2026, we collectively decided to discontinue the project. Several factors contributed to this decision, including a highly specialized market that proved too small to sustain a viable business, structural barriers within the public education sector, and the rapid advancement of AI-assisted software development, which increasingly enables institutions to build their own tailored solutions at significantly lower costs.",
+          ],
+        },
+        {
+          heading: "What I learned",
+          paragraphs: [
+            "Although EduPlanner did not become a commercial venture, it remains a valuable experience in building a product from the ground up, securing funding, working with real users and navigating the intersection of technology, education and entrepreneurship.",
+            "Perhaps the most important lesson was understanding that solving a genuine problem and building a sustainable business around it are two fundamentally different challenges.",
+          ],
+        },
+      ],
     },
   ] satisfies Project[],
   arts: {
