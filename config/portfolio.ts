@@ -175,8 +175,8 @@ export const portfolio = {
             "Launch day was the opportunity to see our work in flight. These two moments from the launch footage show the journey from liftoff to the landing phase.",
           ],
           media: [
-            projectImage("first-model-rocket", "liftoff", 270, 480, "Model rocket rising above the launch rail, leaving a smoke trail", "Liftoff"),
-            projectImage("first-model-rocket", "landing", 270, 480, "Model rocket descending beneath its orange parachute", "Parachute descent"),
+            projectImage("first-model-rocket", "liftoff", 810, 1440, "Model rocket rising above the launch rail, leaving a smoke trail", "Liftoff"),
+            projectImage("first-model-rocket", "landing", 810, 1440, "Model rocket descending beneath its orange parachute", "Parachute descent"),
           ],
         },
         {
