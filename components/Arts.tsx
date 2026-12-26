@@ -72,7 +72,7 @@ export function Arts() {
                       alt={poster.alt}
                       width={poster.width}
                       height={poster.height}
-                      sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1100px) 29vw, 400px"
+                      sizes="(max-width: 420px) calc(90vw - 36px), (max-width: 767px) min(420px, 90vw - 43px), (max-width: 1100px) 29vw, 400px"
                     />
                     <span className="poster-view" aria-hidden="true">View print ↗</span>
                   </button>

@@ -16,9 +16,6 @@ export function Projects() {
           <h2 id="work-heading">Projects, experiments and things I’ve built.</h2>
         </div>
       </Reveal>
-      <p className="project-swipe-hint" aria-hidden="true">
-        Swipe to explore <span>←&nbsp;&nbsp;→</span>
-      </p>
       <div
         ref={projectListRef}
         className="project-list"

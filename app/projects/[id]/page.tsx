@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: Props) {
               src={withBasePath(project.planet)}
               width={720}
               height={720}
-              sizes="(max-width: 767px) 140px, 280px"
+              sizes="280px"
               alt=""
               aria-hidden="true"
             />

@@ -615,10 +615,6 @@ button {
   margin-top: clamp(5rem, 8vw, 7rem);
 }
 
-.project-swipe-hint {
-  display: none;
-}
-
 .project-entry {
   display: grid;
   position: relative;
@@ -1001,20 +997,48 @@ html:has(.project-detail) {
 
 @media (max-width: 767px) {
   .project-detail-header {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 1rem;
-    padding-block: 2rem 3rem;
+    display: block;
+    padding-block: 2.5rem;
   }
 
   .project-detail-planet {
-    width: 140px;
-    align-self: flex-end;
+    display: none;
   }
 
   .project-detail-header h1 {
-    font-size: clamp(2.5rem, 10vw, 4.5rem);
+    margin-top: 0.85rem;
+    font-size: clamp(2.4rem, 11vw, 4.5rem);
+    line-height: 1.03;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .project-detail-intro {
+    margin-top: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .project-story,
+  .project-process-gallery {
+    padding-block: 2.5rem;
+  }
+
+  .project-story-section + .project-story-section {
+    margin-top: 2.5rem;
+  }
+
+  .project-story-text h2 {
+    text-wrap: balance;
+  }
+
+  .project-story-text p {
+    margin-top: 1rem;
+    line-height: 1.65;
+  }
+
+  .project-story-media {
+    margin-top: 1.4rem;
   }
 
   .project-story-media--pair {
@@ -1026,7 +1050,16 @@ html:has(.project-detail) {
   }
 
   .project-detail-pagination {
-    align-items: flex-start;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1rem;
+    padding-block: 2rem;
+  }
+
+  .project-detail-next {
+    justify-items: start;
+    text-align: left;
+    font-size: 1.3rem;
   }
 }
 
@@ -1236,8 +1269,8 @@ html:has(.project-detail) {
   }
 
   .arts-description {
-    max-width: 320px;
-    font-size: 0.88rem;
+    max-width: 38ch;
+    font-size: 1rem;
   }
 
   .poster-gallery {
@@ -1246,17 +1279,17 @@ html:has(.project-detail) {
     min-width: 0;
     gap: 1.25rem;
     margin: 0;
-    padding: 12px 12px 1.5rem;
+    padding: 12px 0 1rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 12px;
+    scroll-padding-inline: 0;
     scrollbar-width: thin;
     scrollbar-color: var(--muted-deep) transparent;
   }
 
   .poster-gallery > li:nth-child(n) {
-    flex: 0 0 85%;
+    flex: 0 0 min(90%, 420px);
     margin-top: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -1597,12 +1630,13 @@ html:has(.project-detail) {
 @media (max-width: 767px) {
   :root {
     --nav-height: 68px;
+    --page-gutter: 24px;
   }
 
   .site-container {
     width: auto;
     max-width: 1280px;
-    margin-inline: 24px;
+    margin-inline: var(--page-gutter);
   }
 
   .desktop-nav {
@@ -1673,15 +1707,18 @@ html:has(.project-detail) {
     font-size: 0.95rem;
   }
 
-  .section {
-    padding-block: 7rem;
+  .section,
+  .contact-section {
+    padding-block: clamp(2.75rem, 6svh, 4rem);
+    scroll-margin-top: 0;
+  }
+
+  .section-heading h2 {
+    margin-top: 0.8rem;
   }
 
   .hero {
     display: block;
-    min-height: 1000px;
-    padding-top: calc(var(--nav-height) + 4.5rem);
-    padding-bottom: 4.5rem;
   }
 
   .hero-copy {
@@ -1727,15 +1764,18 @@ html:has(.project-detail) {
   }
 
   .work-heading h2 {
-    max-width: 460px;
+    max-width: 390px;
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    line-height: 1.06;
   }
 
   .project-list {
     display: flex;
     align-items: stretch;
     gap: 0;
-    margin-top: 1.5rem;
-    padding: 3rem 0 1.25rem;
+    margin: 0 calc(-1 * var(--page-gutter));
+    padding: 1.5rem 0 0;
+    contain: inline-size;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     scroll-snap-type: inline mandatory;
@@ -1764,30 +1804,14 @@ html:has(.project-detail) {
     background: #b7b9b1;
   }
 
-  .project-swipe-hint {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 3.25rem 0 0;
-    color: var(--muted-deep);
-    font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-    font-size: 0.64rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .project-swipe-hint span {
-    color: var(--copper-light);
-  }
-
   .project-entry,
   .project-entry--planet-right {
     flex: 0 0 100%;
     min-width: 0;
     max-width: 100%;
-    padding-bottom: 1.25rem;
+    padding: 0 var(--page-gutter) 0.75rem;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.25rem;
+    gap: 1.35rem;
     align-content: start;
     scroll-snap-align: start;
     scroll-snap-stop: always;
@@ -1815,25 +1839,31 @@ html:has(.project-detail) {
   .project-planet-reveal--medium,
   .project-planet-reveal--large,
   .project-planet-reveal--wide {
-    width: clamp(230px, 70vw, 300px);
+    width: min(65vw, 265px);
   }
 
   .project-index {
-    margin-bottom: 1.55rem;
+    margin-bottom: 0.85rem;
   }
 
   .project-copy h3 {
-    font-size: clamp(2.1rem, 10vw, 3.2rem);
+    font-size: clamp(1.85rem, 8.5vw, 2.85rem);
   }
 
   .project-description {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .project-links a {
+    font-size: 0.95rem;
   }
 
   .project-links {
     position: static;
     justify-content: flex-start;
-    margin-top: 1.35rem;
+    margin-top: 0.85rem;
   }
 
   .project-links a,
@@ -1850,11 +1880,11 @@ html:has(.project-detail) {
       "heading"
       "portrait"
       "content";
-    gap: 2.25rem;
+    gap: 1.5rem;
   }
 
   .about-portrait {
-    width: min(72vw, 320px);
+    width: min(62vw, 270px);
     aspect-ratio: 1;
     max-width: none;
     justify-self: center;
@@ -1872,7 +1902,13 @@ html:has(.project-detail) {
   }
 
   .about-content > p {
-    margin-top: 0.75rem;
+    margin-top: 0.4rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .contact-prompt {
+    margin-top: 1.4rem;
   }
 
   .contact-section h2 {
@@ -1930,17 +1966,8 @@ html:has(.project-detail) {
 }
 
 @media (max-width: 420px) {
-  .site-container {
-    margin-inline: 20px;
-  }
-
-  .hero {
-    min-height: 1000px;
-    padding-top: calc(var(--nav-height) + 3rem);
-  }
-
-  .hero h1 {
-    font-size: clamp(2.75rem, 13.2vw, 3.5rem);
+  :root {
+    --page-gutter: 20px;
   }
 
   .hero-actions {
@@ -1953,18 +1980,6 @@ html:has(.project-detail) {
     font-size: 0.8rem;
   }
 
-  .hero-artwork {
-    top: 535px;
-    right: -34vw;
-    bottom: 1.5rem;
-    left: -19vw;
-  }
-
-  .hero-planet-wrap {
-    left: 70%;
-    width: min(82vw, 350px);
-  }
-
   .footer {
     grid-template-columns: 1fr;
   }
@@ -1974,210 +1989,55 @@ html:has(.project-detail) {
   }
 }
 
-/* Section paging for portrait phones. Sections may grow beyond one viewport
-   so compact screens can still reach every piece of content. */
 @media (max-width: 767px) and (orientation: portrait) {
-  html {
-    scroll-padding-top: 0;
-    scroll-snap-type: y mandatory;
-  }
-
-  main > .hero,
-  main > .section,
-  main > .contact-section {
-    min-height: 100svh;
-    scroll-margin-top: 0;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  main > .section,
-  main > .contact-section {
-    padding-top: calc(var(--nav-height) + 2.25rem);
-    padding-bottom: 2.75rem;
-  }
-
   .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100svh;
     margin-inline: 0;
-    padding-inline: clamp(20px, 6vw, 24px);
-    padding-top: calc(var(--nav-height) + 2.25rem);
-    padding-bottom: 2.75rem;
+    padding: calc(var(--nav-height) + clamp(1.5rem, 4svh, 3rem)) 0 0;
+  }
+
+  .hero-copy {
+    padding-inline: var(--page-gutter);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 17vw, 5.75rem);
   }
 
   .hero-description {
-    margin-top: 1.35rem;
-    font-size: 0.94rem;
+    margin-top: 1.25rem;
+    font-size: 1rem;
     line-height: 1.55;
+    text-wrap: pretty;
   }
 
   .hero-actions {
-    margin-top: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.35rem;
   }
 
   .hero-artwork {
     position: relative;
     inset: auto;
-    min-height: 300px;
-    margin-top: 1.5rem;
-    aspect-ratio: 1.2;
+    flex: 1 0 min(72vw, 390px);
+    margin-top: 0.75rem;
     mask-image: none;
   }
 
   .hero-planet-wrap {
-    width: min(70vw, 300px);
+    top: 50%;
+    left: 67%;
+    width: min(81vw, 440px);
   }
 
-  .section-heading h2 {
-    margin-top: 0.7rem;
-  }
-
-  #about .split-section {
-    min-height: calc(100svh - var(--nav-height) - 5rem);
-    align-content: space-between;
-    gap: clamp(1.4rem, 3svh, 2.5rem);
-  }
-
-  .about-portrait {
-    width: min(68vw, 30svh, 300px);
-  }
-
-  .about-content > p {
-    margin-top: 0.4rem;
-    font-size: clamp(1.08rem, 2.1svh, 1.2rem);
-    line-height: 1.55;
-  }
-
-  .work-heading h2 {
-    max-width: 360px;
-    font-size: clamp(1.7rem, 7vw, 2.15rem);
-    line-height: 1.04;
-  }
-
-  .project-swipe-hint {
-    margin-top: 1.35rem;
-  }
-
-  .project-list {
-    width: 100%;
-    margin-top: 0.45rem;
-    padding: 1rem 0 0.75rem;
-    contain: inline-size;
-  }
-
-  .project-entry,
-  .project-entry--planet-right {
-    gap: 1rem;
-  }
-
-  .project-planet-reveal,
-  .project-planet-reveal--medium,
-  .project-planet-reveal--large,
-  .project-planet-reveal--wide {
-    width: clamp(175px, 25svh, 210px);
-  }
-
-  .project-index {
-    margin-bottom: 0.75rem;
-    font-size: 0.6rem;
-  }
-
-  .project-copy h3 {
-    font-size: clamp(1.75rem, 8vw, 2.35rem);
-  }
-
-  .project-status {
-    margin-top: 0.55rem;
-    padding: 0.32rem 0.55rem;
-    font-size: 0.58rem;
-  }
-
-  .project-description {
-    margin-top: 0.9rem;
-    font-size: 0.88rem;
-    line-height: 1.5;
-  }
-
-  .project-links {
-    gap: 0.75rem 1.25rem;
-    margin-top: 0;
-  }
-
-  .project-links a {
-    font-size: 0.76rem;
-  }
-
-  .contact-section {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .footer {
-    scroll-snap-align: end;
-  }
-}
-
-@media (max-width: 767px) and (min-height: 860px) and (orientation: portrait) {
-  #work {
-    padding-top: calc(var(--nav-height) + 2.75rem);
-    padding-bottom: 3rem;
-  }
-
-  #work .work-heading h2 {
-    max-width: 390px;
-    font-size: clamp(1.9rem, 7.6vw, 2.4rem);
-  }
-
-  #work .project-swipe-hint {
-    margin-top: 1.65rem;
-  }
-
-  #work .project-list {
-    margin-top: 0.7rem;
-    padding-top: 1.25rem;
-  }
-
-  #work .project-entry,
-  #work .project-entry--planet-right {
-    gap: 1.3rem;
-  }
-
-  #work .project-planet-reveal,
-  #work .project-planet-reveal--medium,
-  #work .project-planet-reveal--large,
-  #work .project-planet-reveal--wide {
-    width: clamp(205px, 26svh, 230px);
-  }
-
-  #work .project-copy h3 {
-    font-size: clamp(2rem, 8.5vw, 2.65rem);
-  }
-
-  #work .project-description {
-    margin-top: 1rem;
-    font-size: 0.92rem;
-    line-height: 1.52;
-  }
-
-  #work .project-links {
-    margin-top: 1.35rem;
-  }
-}
-
-@media (max-width: 767px) {
-  #work .project-list {
-    width: calc(100% + 48px);
-    margin-right: -24px;
-    margin-left: -24px;
-  }
-
-  #work .project-entry,
-  #work .project-entry--planet-right {
-    padding-inline: 24px;
-  }
-
-  #work .project-links {
-    margin-top: 1.35rem;
+  .hero-orbit-planet-wrap {
+    top: 27%;
+    left: 17%;
+    width: min(16vw, 84px);
   }
 }
 
