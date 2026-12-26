@@ -20,102 +20,105 @@ type FlightProfile = {
   id: string;
   curves: readonly Curve[];
   duration: number;
-  scale: readonly [start: number, middle: number, end: number];
+  peakScale: number;
+  foreground?: boolean;
 };
 
 const flightProfiles: readonly FlightProfile[] = [
   {
     id: "high-orbit",
-    duration: 25,
-    scale: [0.13, 0.21, 0.15],
+    duration: 23,
+    peakScale: 0.21,
     curves: [
       {
-        start: [112, 72],
-        controlOne: [96, 42],
+        start: [82, 72],
+        controlOne: [88, 42],
         controlTwo: [76, 17],
         end: [52, 14],
       },
       {
         start: [52, 14],
-        controlOne: [25, 10],
-        controlTwo: [4, 28],
-        end: [-12, 54],
+        controlOne: [32, 11],
+        controlTwo: [21, 28],
+        end: [18, 54],
       },
     ],
   },
   {
     id: "low-sweep",
-    duration: 28,
-    scale: [0.16, 0.29, 0.18],
+    duration: 24,
+    peakScale: 0.29,
+    foreground: true,
     curves: [
       {
-        start: [-12, 68],
-        controlOne: [17, 83],
-        controlTwo: [42, 84],
-        end: [65, 73],
+        start: [14, 63],
+        controlOne: [23, 80],
+        controlTwo: [44, 84],
+        end: [61, 73],
       },
       {
-        start: [65, 73],
-        controlOne: [86, 64],
-        controlTwo: [101, 48],
-        end: [112, 31],
+        start: [61, 73],
+        controlOne: [78, 62],
+        controlTwo: [83, 39],
+        end: [81, 19],
       },
     ],
   },
   {
     id: "moon-slingshot",
-    duration: 22,
-    scale: [0.12, 0.18, 0.14],
+    duration: 20,
+    peakScale: 0.18,
+    foreground: true,
     curves: [
       {
-        start: [110, 17],
-        controlOne: [80, 7],
-        controlTwo: [48, 7],
-        end: [29, 20],
+        start: [80, 18],
+        controlOne: [56, 9],
+        controlTwo: [35, 10],
+        end: [25, 26],
       },
       {
-        start: [29, 20],
-        controlOne: [10, 32],
-        controlTwo: [1, 51],
-        end: [-12, 69],
+        start: [25, 26],
+        controlOne: [15, 42],
+        controlTwo: [17, 68],
+        end: [43, 87],
       },
     ],
   },
   {
     id: "planet-skimming",
-    duration: 26,
-    scale: [0.14, 0.3, 0.17],
+    duration: 24,
+    peakScale: 0.3,
     curves: [
       {
-        start: [-12, 40],
-        controlOne: [10, 55],
-        controlTwo: [22, 80],
+        start: [16, 40],
+        controlOne: [21, 60],
+        controlTwo: [30, 82],
         end: [50, 84],
       },
       {
         start: [50, 84],
-        controlOne: [76, 89],
-        controlTwo: [101, 66],
-        end: [112, 39],
+        controlOne: [70, 86],
+        controlTwo: [81, 71],
+        end: [83, 51],
       },
     ],
   },
   {
     id: "distant-ascent",
-    duration: 31,
-    scale: [0.11, 0.16, 0.1],
+    duration: 19,
+    peakScale: 0.2,
     curves: [
       {
-        start: [-11, 94],
-        controlOne: [16, 81],
-        controlTwo: [40, 57],
-        end: [61, 36],
+        start: [22, 89],
+        controlOne: [31, 72],
+        controlTwo: [48, 65],
+        end: [60, 51],
       },
       {
-        start: [61, 36],
-        controlOne: [81, 16],
-        controlTwo: [99, 0],
-        end: [111, -13],
+        start: [60, 51],
+        controlOne: [72, 37],
+        controlTwo: [74, 25],
+        end: [80, 13],
       },
     ],
   },
@@ -157,14 +160,10 @@ function smoothstep(value: number) {
   return value * value * (3 - 2 * value);
 }
 
-function interpolateScale(progress: number, scale: FlightProfile["scale"]) {
-  if (progress <= 0.5) {
-    const localProgress = smoothstep(progress * 2);
-    return scale[0] + (scale[1] - scale[0]) * localProgress;
-  }
-
-  const localProgress = smoothstep((progress - 0.5) * 2);
-  return scale[1] + (scale[2] - scale[1]) * localProgress;
+function flightScale(progress: number, peak: number) {
+  const approach = smoothstep(Math.min(progress / 0.5, 1));
+  const departure = smoothstep(Math.min(1, Math.max(0, (progress - 0.5) / 0.46)));
+  return 0.018 + (peak - 0.018) * approach * (1 - departure);
 }
 
 function buildFlight(profile: FlightProfile, frameCount = 120) {
@@ -211,7 +210,8 @@ function buildFlight(profile: FlightProfile, frameCount = 120) {
   const times = Array.from({ length: frameCount }, (_, index) =>
     index / (frameCount - 1),
   );
-  const points = times.map(pointAtDistance);
+  // Blend in constant speed so the rocket keeps moving at both ends.
+  const points = times.map((time) => pointAtDistance(0.35 * time + 0.65 * smoothstep(time)));
   const rotations: number[] = [];
 
   points.forEach((point, index) => {
@@ -234,7 +234,7 @@ function buildFlight(profile: FlightProfile, frameCount = 120) {
     left: points.map(([x]) => `${x}%`),
     top: points.map(([, y]) => `${y}%`),
     rotate: rotations,
-    scaleFrames: times.map((progress) => interpolateScale(progress, profile.scale)),
+    scaleFrames: times.map((progress) => flightScale(progress, profile.peakScale)),
     times,
   };
 }
@@ -265,7 +265,7 @@ export function LaunchRocket() {
   const scheduleFlight = useCallback(
     (initial = false) => {
       clearTimer();
-      const delay = between(initial ? 4 : 9, initial ? 10 : 19) * 1000;
+      const delay = between(initial ? 2 : 15, initial ? 5 : 25) * 1000;
 
       timerRef.current = setTimeout(() => {
         let nextIndex = Math.floor(Math.random() * flights.length);
@@ -302,34 +302,50 @@ export function LaunchRocket() {
   const flight = flights[activeFlight.index];
 
   return (
-    <motion.div
+    <div
       key={`${flight.id}-${activeFlight.sequence}`}
-      className="launch-rocket-stage"
+      className="launch-flight-area"
+      style={{ zIndex: flight.foreground ? 4 : 2 }}
       aria-hidden="true"
-      initial={{
-        left: flight.left[0],
-        top: flight.top[0],
-        rotate: flight.rotate[0],
-        scale: flight.scaleFrames[0],
-      }}
-      animate={{
-        left: flight.left,
-        top: flight.top,
-        rotate: flight.rotate,
-        scale: flight.scaleFrames,
-      }}
-      transition={{
-        duration: flight.duration,
-        times: flight.times,
-        ease: "linear",
-      }}
-      onAnimationComplete={() => {
-        setActiveFlight(null);
-        scheduleFlight(false);
-      }}
     >
-      <RocketLayers showFlame />
-    </motion.div>
+      <motion.div
+        className="launch-rocket-stage"
+        style={{
+          "--flight-duration": `${flight.duration}s`,
+        } as CSSProperties}
+        initial={{
+          opacity: 0,
+          left: flight.left[0],
+          top: flight.top[0],
+          rotate: flight.rotate[0],
+          scale: flight.scaleFrames[0],
+        }}
+        animate={{
+          opacity: [0, 1, 1, 0],
+          left: flight.left,
+          top: flight.top,
+          rotate: flight.rotate,
+          scale: flight.scaleFrames,
+        }}
+        transition={{
+          duration: flight.duration,
+          times: flight.times,
+          opacity: {
+            duration: flight.duration,
+            times: [0, 0.08, 0.97, 1],
+            ease: "easeInOut",
+          },
+          ease: "linear",
+        }}
+        onAnimationComplete={() => {
+          setActiveFlight(null);
+          scheduleFlight(false);
+        }}
+      >
+        <RocketLayers showFlame />
+        <span className="launch-glimmer" />
+      </motion.div>
+    </div>
   );
 }
 
