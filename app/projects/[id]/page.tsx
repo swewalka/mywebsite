@@ -105,7 +105,9 @@ export default async function ProjectPage({ params }: Props) {
                   ))}
                 </div>
                 {section.media && (
-                  <div className={`project-story-media${section.media.length > 1 ? " project-story-media--pair" : ""}`}>
+                  <div
+                    className={`project-story-media${section.media.length > 1 ? " project-story-media--pair" : ""}${section.landscapePair ? " project-story-media--landscape" : ""}`}
+                  >
                     {section.media.map((medium) => (
                       <figure key={medium.src} className={`project-story-figure project-story-figure--${medium.type}`}>
                         {medium.type === "image" ? (

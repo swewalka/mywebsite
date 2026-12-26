@@ -18,6 +18,7 @@ export type ProjectVideo = {
 export type ProjectSection = {
   heading: string;
   paragraphs: string[];
+  landscapePair?: boolean;
   media?: (ProjectImage | ProjectVideo)[];
 };
 
@@ -110,11 +111,12 @@ export const portfolio = {
         },
         {
           heading: "From container to garage",
+          landscapePair: true,
           paragraphs: [
             "I started the build in a shipping container, which I turned into a cozy little workshop of my own. With winter setting in, the container became too cold to work in comfortably, so I recently moved the project into my garage.",
           ],
           media: [
-            projectImage("suzuki-bandit-cafe-racer", "container-workshop", 964, 1280, "The motorcycle in the warmly lit container workshop", "My container workshop"),
+            projectImage("suzuki-bandit-cafe-racer", "process-6", 1280, 960, "The container workshop viewed from outside", "My container workshop"),
             projectImage("suzuki-bandit-cafe-racer", "garage-workshop", 960, 1280, "The motorcycle on a mat inside the garage", "The new setup in my garage"),
           ],
         },
@@ -138,7 +140,7 @@ export const portfolio = {
         projectImage("suzuki-bandit-cafe-racer", "process-2", 964, 1280, "Exposed wiring inside the motorcycle's headlight housing"),
         projectImage("suzuki-bandit-cafe-racer", "process-3", 964, 1280, "Partially stripped motorcycle in the container"),
         projectImage("suzuki-bandit-cafe-racer", "process-4", 960, 1280, "Front view of the motorcycle in the garage"),
-        projectImage("suzuki-bandit-cafe-racer", "process-6", 1280, 960, "The container workshop viewed from outside"),
+        projectImage("suzuki-bandit-cafe-racer", "container-workshop", 964, 1280, "The motorcycle in the warmly lit container workshop"),
       ],
     },
     {
